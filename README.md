@@ -49,9 +49,9 @@ must be obtained from **your own device** — see
   should be close, but the DT here is n104-specific.
 - A computer running macOS or Linux (scripts are written for macOS).
 - A way into **pwned DFU**: this project used a Waveshare RP2350 board
-  flashed with the `usbliter8` A12/A13 BootROM exploit payload plugged
-  straight into the phone's Lightning port. Any checkm8 A13 pwned-DFU tool
-  works too (e.g. `gaster`, `ipwndfu`).
+  flashed with [usbliter8](https://github.com/JoshAtticus/usbliter8)
+  (`usbliter8.waveshare_rp2350_usb_a.uf2`), plugged straight into the phone's
+  Lightning port. Any A13 pwned-DFU tool works too (e.g. `gaster`, `ipwndfu`).
 - USB-C / Lightning cable.
 
 ---

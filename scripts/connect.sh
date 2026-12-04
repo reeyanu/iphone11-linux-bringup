@@ -1,24 +1,35 @@
 #!/bin/bash
 # Fast connect script - run immediately after boot_linux_usb.py
+#
+# Usage: ./connect.sh [serial-device] [network-interface]
+#   Serial device defaults to $USB_SERIAL, else the first /dev/cu.usbmodem*.
+#   Network interface defaults to $GADGET_IF, else en10.
 set +e
 
-echo "=== Waiting for cu.usbmodem103 ==="
+SERIAL_DEV="${1:-${USB_SERIAL:-$(ls /dev/cu.usbmodem* 2>/dev/null | head -n 1)}}"
+GADGET_IF="${2:-${GADGET_IF:-en10}}"
+
+if [ -z "$SERIAL_DEV" ]; then
+    echo "No /dev/cu.usbmodem* found. Plug in the phone or set USB_SERIAL=/dev/cu.usbmodemXXX" >&2
+    exit 1
+fi
+echo "=== Waiting for $SERIAL_DEV ==="
 for i in $(seq 1 60); do
-    if [ -e /dev/cu.usbmodem103 ]; then
+    if [ -e "$SERIAL_DEV" ]; then
         echo "Found at ${i}s"
         break
     fi
     sleep 0.5
 done
 
-if [ ! -e /dev/cu.usbmodem103 ]; then
-    echo "cu.usbmodem103 never appeared"
+if [ ! -e "$SERIAL_DEV" ]; then
+    echo "$SERIAL_DEV never appeared"
     exit 1
 fi
 
-echo "=== Setting up en10 ==="
-sudo ifconfig en10 172.16.42.2 netmask 255.255.255.0 up
-ifconfig en10 | grep inet
+echo "=== Setting up $GADGET_IF ==="
+sudo ifconfig "$GADGET_IF" 172.16.42.2 netmask 255.255.255.0 up
+ifconfig "$GADGET_IF" | grep inet
 
 echo "=== Testing ping ==="
 ping -c 3 -t 2 172.16.42.1 &
@@ -29,9 +40,9 @@ echo "=== Trying telnet (background) ==="
 
 echo "=== Opening serial with cat ==="
 # Use python for proper serial handling
-python3 << 'PYEOF' &
+SERIAL_DEV="$SERIAL_DEV" python3 << 'PYEOF' &
 import os, sys, select, termios, tty, time
-fd = os.open('/dev/cu.usbmodem103', os.O_RDWR | os.O_NOCTTY)
+fd = os.open(os.environ['SERIAL_DEV'], os.O_RDWR | os.O_NOCTTY)
 # Set raw mode
 attrs = termios.tcgetattr(fd)
 tty.setraw(fd)

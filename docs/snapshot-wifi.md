@@ -38,13 +38,8 @@ Build: docker image hoolock-build:clang19 (debian:trixie + clang/lld/llvm-19),
   (-j unbounded / -j8 OOM-kills inside the 8 GB OrbStack VM: Error 137)
 
 Boot (same as before):
-  cd /Users/reeyanu/Documents/PongoOS_project/remote_boot && \
-  source ../m1n1/venv/bin/activate && \
-  M1N1DEVICE=/dev/cu.usbmodemG0NC265DN7351 PYTHONPATH=../m1n1/proxyclient \
-  python3 boot_linux_usb.py snapshots/BACKUP-2026-10-31-wifi/Image-t8030-wifi.gz \
-    snapshots/BACKUP-2026-10-31-wifi/t8030-n104-dwc2-v4-wifi.dtb \
-    snapshots/BACKUP-2026-10-31-wifi/initramfs-wifi.gz \
-    -b "loglevel=4 pmos.nosplash panic=0"
+  ./scripts/boot.sh Image-t8030-wifi.gz t8030-n104-dwc2-v4-wifi.dtb initramfs-wifi.gz \
+    "loglevel=4 pmos.nosplash panic=0"
 
 Expected success signs:
 - dmesg: "apcie port ... link up" / brcmfmac: Broadcom 4378 (rev ...), 
