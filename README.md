@@ -208,9 +208,6 @@ Practical ways to extract:
 - See the [HoolockLinux docs](https://github.com/HoolockLinux/docs) for the
   detailed firmware workflow.
 
-> **Do not distribute builds that include Apple firmware files — it
-> violates Apple's EULA.**
-
 ---
 
 ## Android
