@@ -1,0 +1,598 @@
+// SPDX-License-Identifier: GPL-2.0-only
+//
+// t8030-n104 (iPhone 11) boot Device Tree — USB DWC2 variant.
+// This is the source of the tested boot DTB used for semi-tethered
+// Linux boots on iPhone 11 (A13 / T8030).
+//
+// Differences vs the kernel's stock arch/arm64/boot/dts/apple/t8030-n104.dts:
+//   - Apple DWC3 DRD controller (usb@239010000) disabled
+//   - Hand-added DWC2 OTG node (dwc2-otg@239100000, compatible
+//     "apple,t8030-dwc2") with the USB phy/ports renamed
+//     (usbphy@, usb-iommu@) so m1n1 does not disable them while
+//     preparing the FDT.
+//   - Uses the DWC2 gadget for USB networking (g_multi), since DWC3
+//     gadget is not usable under Linux on this platform yet.
+//
+// Regenerated (decompiled) from the tested DTB, so node order and
+// phandle numbers follow the compiled output.
+/dts-v1/;
+
+/ {
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	compatible = "apple,n104", "apple,t8030", "apple,arm-platform";
+	model = "Apple iPhone 11";
+
+	aliases {
+		serial0 = "/soc/serial@235200000";
+	};
+
+	clock-ref {
+		compatible = "fixed-clock";
+		#clock-cells = <0x00>;
+		clock-frequency = <0x16e3600>;
+		phandle = <0x0b>;
+	};
+
+	memory@800000000 {
+		device_type = "memory";
+		reg = <0x08 0x00 0x00 0x00>;
+	};
+
+	cpus {
+		#address-cells = <0x02>;
+		#size-cells = <0x00>;
+
+		cpu@0 {
+			compatible = "apple,thunder";
+			device_type = "cpu";
+			reg = <0x00 0x00>;
+			enable-method = "spin-table";
+			cpu-release-addr = <0x00 0x00>;
+			operating-points-v2 = <0x01>;
+			performance-domains = <0x02>;
+		};
+
+		cpu@1 {
+			compatible = "apple,thunder";
+			device_type = "cpu";
+			reg = <0x00 0x01>;
+			enable-method = "spin-table";
+			cpu-release-addr = <0x00 0x00>;
+			operating-points-v2 = <0x01>;
+			performance-domains = <0x02>;
+		};
+
+		cpu@2 {
+			compatible = "apple,thunder";
+			device_type = "cpu";
+			reg = <0x00 0x02>;
+			enable-method = "spin-table";
+			cpu-release-addr = <0x00 0x00>;
+			operating-points-v2 = <0x01>;
+			performance-domains = <0x02>;
+		};
+
+		cpu@3 {
+			compatible = "apple,thunder";
+			device_type = "cpu";
+			reg = <0x00 0x03>;
+			enable-method = "spin-table";
+			cpu-release-addr = <0x00 0x00>;
+			operating-points-v2 = <0x01>;
+			performance-domains = <0x02>;
+		};
+
+		cpu@10100 {
+			compatible = "apple,lightning";
+			device_type = "cpu";
+			reg = <0x00 0x10100>;
+			enable-method = "spin-table";
+			cpu-release-addr = <0x00 0x00>;
+			operating-points-v2 = <0x03>;
+			performance-domains = <0x04>;
+		};
+
+		cpu@10101 {
+			compatible = "apple,lightning";
+			device_type = "cpu";
+			reg = <0x00 0x10101>;
+			enable-method = "spin-table";
+			cpu-release-addr = <0x00 0x00>;
+			operating-points-v2 = <0x03>;
+			performance-domains = <0x04>;
+		};
+	};
+
+	opp-table-1 {
+		compatible = "operating-points-v2";
+		opp-shared;
+		phandle = <0x01>;
+
+		opp01 {
+			opp-hz = <0x00 0x22551000>;
+			opp-level = <0x01>;
+			clock-latency-ns = <0x1d4c>;
+		};
+
+		opp02 {
+			opp-hz = <0x00 0x337f9800>;
+			opp-level = <0x02>;
+			clock-latency-ns = <0x55f0>;
+		};
+
+		opp03 {
+			opp-hz = <0x00 0x44aa2000>;
+			opp-level = <0x03>;
+			clock-latency-ns = <0x6978>;
+		};
+
+		opp04 {
+			opp-hz = <0x00 0x55d4a800>;
+			opp-level = <0x04>;
+			clock-latency-ns = <0x80e8>;
+		};
+
+		opp05 {
+			opp-hz = <0x00 0x66ff3000>;
+			opp-level = <0x05>;
+			clock-latency-ns = <0xc350>;
+		};
+	};
+
+	opp-table-5 {
+		compatible = "operating-points-v2";
+		opp-shared;
+		phandle = <0x03>;
+
+		opp01 {
+			opp-hz = <0x00 0x202fbf00>;
+			opp-level = <0x01>;
+			clock-latency-ns = <0x1f40>;
+		};
+
+		opp02 {
+			opp-hz = <0x00 0x365c0400>;
+			opp-level = <0x02>;
+			clock-latency-ns = <0x4a38>;
+		};
+
+		opp03 {
+			opp-hz = <0x00 0x4d3f6400>;
+			opp-level = <0x03>;
+			clock-latency-ns = <0x5208>;
+		};
+
+		opp04 {
+			opp-hz = <0x00 0x6edd5900>;
+			opp-level = <0x04>;
+			clock-latency-ns = <0x59d8>;
+		};
+
+		opp05 {
+			opp-hz = <0x00 0x822d3200>;
+			opp-level = <0x05>;
+			clock-latency-ns = <0x5dc0>;
+		};
+
+		opp06 {
+			opp-hz = <0x00 0x8f0d1800>;
+			opp-level = <0x06>;
+			clock-latency-ns = <0x7148>;
+		};
+	};
+
+	timer {
+		compatible = "arm,armv8-timer";
+		interrupt-parent = <0x05>;
+		interrupt-names = "phys", "virt", "hyp-phys", "hyp-virt";
+		interrupts = <0x01 0x02 0x04 0x01 0x03 0x04 0x01 0x00 0x04 0x01 0x01 0x04>;
+	};
+
+	reserved-memory {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+		nonposted-mmio;
+		interrupt-parent = <0x05>;
+
+		power-management@23b000000 {
+			compatible = "apple,t8030-pmgr", "apple,t8103-pmgr", "syscon", "simple-mfd";
+			reg = <0x02 0x3b000000 0x00 0x100000>;
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+
+			power-controller@80378 {
+				compatible = "apple,t8030-pmgr-pwrstate", "apple,t8103-pmgr-pwrstate";
+				reg = <0x80378 0x04>;
+				#power-domain-cells = <0x00>;
+				#reset-cells = <0x00>;
+				label = "apcie";
+				phandle = <0x06>;
+			};
+
+			power-controller@80380 {
+				compatible = "apple,t8030-pmgr-pwrstate", "apple,t8103-pmgr-pwrstate";
+				reg = <0x80380 0x04>;
+				#power-domain-cells = <0x00>;
+				#reset-cells = <0x00>;
+				label = "apcie_gp";
+				power-domains = <0x06>;
+				phandle = <0x1a>;
+			};
+
+			power-controller@80388 {
+				compatible = "apple,t8030-pmgr-pwrstate", "apple,t8103-pmgr-pwrstate";
+				reg = <0x80388 0x04>;
+				#power-domain-cells = <0x00>;
+				#reset-cells = <0x00>;
+				label = "ans2";
+				phandle = <0x07>;
+			};
+
+			power-controller@803b0 {
+				compatible = "apple,t8030-pmgr-pwrstate", "apple,t8103-pmgr-pwrstate";
+				reg = <0x803b0 0x04>;
+				#power-domain-cells = <0x00>;
+				#reset-cells = <0x00>;
+				label = "apcie_st";
+				power-domains = <0x06 0x07>;
+				phandle = <0x19>;
+			};
+
+			power-controller@802e8 {
+				compatible = "apple,t8030-pmgr-pwrstate", "apple,t8103-pmgr-pwrstate";
+				reg = <0x802e8 0x04>;
+				#power-domain-cells = <0x00>;
+				#reset-cells = <0x00>;
+				label = "usb";
+				phandle = <0x08>;
+			};
+
+			power-controller@802f0 {
+				compatible = "apple,t8030-pmgr-pwrstate", "apple,t8103-pmgr-pwrstate";
+				reg = <0x802f0 0x04>;
+				#power-domain-cells = <0x00>;
+				#reset-cells = <0x00>;
+				label = "usbctl";
+				power-domains = <0x08>;
+				phandle = <0x11>;
+			};
+
+			power-controller@802f8 {
+				compatible = "apple,t8030-pmgr-pwrstate", "apple,t8103-pmgr-pwrstate";
+				reg = <0x802f8 0x04>;
+				#power-domain-cells = <0x00>;
+				#reset-cells = <0x00>;
+				label = "usb2dev";
+				power-domains = <0x08>;
+				phandle = <0x12>;
+			};
+
+			power-controller@80300 {
+				compatible = "apple,t8030-pmgr-pwrstate", "apple,t8103-pmgr-pwrstate";
+				reg = <0x80300 0x04>;
+				#power-domain-cells = <0x00>;
+				#reset-cells = <0x00>;
+				label = "usb31drd";
+				power-domains = <0x08>;
+				phandle = <0x15>;
+			};
+		};
+
+		interrupt-controller@23b100000 {
+			compatible = "apple,t8030-aic", "apple,aic";
+			reg = <0x02 0x3b100000 0x00 0x8000>;
+			#interrupt-cells = <0x03>;
+			interrupt-controller;
+			phandle = <0x05>;
+		};
+
+		pinctrl@23c100000 {
+			compatible = "apple,t8030-pinctrl", "apple,t8103-pinctrl";
+			reg = <0x02 0x3c100000 0x00 0x100000>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x09 0x00 0x00 0xd4>;
+			apple,npins = <0xd4>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+			interrupts = <0x00 0x83 0x04 0x00 0x84 0x04 0x00 0x85 0x04 0x00 0x86 0x04 0x00 0x87 0x04 0x00 0x88 0x04 0x00 0x89 0x04>;
+			phandle = <0x09>;
+
+			pcie-pins {
+				pinmux = <0x10021>;
+				phandle = <0x1d>;
+			};
+		};
+
+		spmi@23d180700 {
+			compatible = "apple,t8030-spmi", "apple,t8103-spmi";
+			reg = <0x02 0x3d180700 0x00 0x100>;
+			#address-cells = <0x02>;
+			#size-cells = <0x00>;
+
+			pmic@f {
+				compatible = "apple,avus-pmic", "apple,spmi-pmic";
+				reg = <0x0f 0x00>;
+				#address-cells = <0x01>;
+				#size-cells = <0x01>;
+
+				rtc@1100 {
+					compatible = "apple,avus-pmic-rtc", "apple,antigua-pmic-rtc";
+					reg = <0x1100 0x10>;
+					nvmem-cells = <0x0a>;
+					nvmem-cell-names = "rtc_offset";
+				};
+
+				nvmem@9f00 {
+					compatible = "apple,pmic-nvmem";
+					reg = <0x9f00 0x300>;
+
+					nvmem-layout {
+						compatible = "fixed-layout";
+						#address-cells = <0x01>;
+						#size-cells = <0x01>;
+
+						boot-stage@1 {
+							reg = <0x01 0x01>;
+							phandle = <0x0e>;
+						};
+
+						boot-error-count@2,0 {
+							reg = <0x02 0x01>;
+							bits = <0x00 0x04>;
+							phandle = <0x0f>;
+						};
+
+						panic-count@2,4 {
+							reg = <0x02 0x01>;
+							bits = <0x04 0x04>;
+							phandle = <0x10>;
+						};
+
+						rtc-offset@4 {
+							reg = <0x04 0x04>;
+							phandle = <0x0a>;
+						};
+
+						shutdown-flag@f,3 {
+							reg = <0x0f 0x01>;
+							bits = <0x03 0x01>;
+							phandle = <0x0d>;
+						};
+					};
+				};
+			};
+		};
+
+		watchdog@23d2b0000 {
+			compatible = "apple,t8030-wdt", "apple,t8103-wdt";
+			reg = <0x02 0x3d2b0000 0x00 0x4000>;
+			clocks = <0x0b>;
+			interrupts = <0x00 0xed 0x04>;
+		};
+
+		performance-controller@210e20000 {
+			compatible = "apple,t8030-cluster-cpufreq", "apple,t8103-cluster-cpufreq", "apple,cluster-cpufreq";
+			reg = <0x02 0x10e20000 0x00 0x1000>;
+			#performance-domain-cells = <0x00>;
+			phandle = <0x02>;
+		};
+
+		performance-controller@211e20000 {
+			compatible = "apple,t8030-cluster-cpufreq", "apple,t8103-cluster-cpufreq", "apple,cluster-cpufreq";
+			reg = <0x02 0x11e20000 0x00 0x1000>;
+			#performance-domain-cells = <0x00>;
+			phandle = <0x04>;
+		};
+
+		smc@23e400000 {
+			compatible = "apple,t8030-smc", "apple,t8103-smc";
+			reg = <0x02 0x3e400000 0x00 0x4000 0x02 0x3fe00000 0x00 0x60000>;
+			reg-names = "smc", "sram";
+			mboxes = <0x0c>;
+			status = "okay";
+
+			gpio {
+				compatible = "apple,smc-gpio";
+				gpio-controller;
+				#gpio-cells = <0x02>;
+			};
+
+			reboot {
+				compatible = "apple,t8030-smc-reboot", "apple,smc-reboot";
+				nvmem-cells = <0x0d 0x0e 0x0f 0x10>;
+				nvmem-cell-names = "shutdown_flag", "boot_stage", "boot_error_count", "panic_count";
+			};
+
+			rtc {
+				compatible = "apple,smc-rtc";
+				nvmem-cells = <0x0a>;
+				nvmem-cell-names = "rtc_offset";
+			};
+
+			hwmon {
+				compatible = "apple,smc-hwmon";
+			};
+		};
+
+		mbox@23e408000 {
+			compatible = "apple,t8030-asc-mailbox", "apple,t8015-asc-mailbox";
+			reg = <0x02 0x3e408000 0x00 0x4000>;
+			interrupts = <0x00 0x10e 0x04 0x00 0x10f 0x04 0x00 0x110 0x04 0x00 0x111 0x04>;
+			interrupt-names = "send-empty", "send-not-empty", "recv-empty", "recv-not-empty";
+			#mbox-cells = <0x00>;
+			status = "okay";
+			phandle = <0x0c>;
+		};
+
+		serial@235200000 {
+			compatible = "apple,s5l-uart";
+			reg = <0x02 0x35200000 0x00 0x4000>;
+			reg-io-width = <0x04>;
+			interrupts = <0x00 0x1b3 0x04>;
+			clocks = <0x0b 0x0b>;
+			clock-names = "uart", "clk_uart_baud0";
+		};
+
+		usbphy@239000060 {
+			compatible = "apple,t8030-ausb-phy", "apple,ausb-phy";
+			reg = <0x02 0x39000060 0x00 0x20>;
+			#phy-cells = <0x01>;
+			power-domains = <0x11>;
+			status = "okay";
+			apple,cfg0-device = <0x27373bf3>;
+			apple,cfg1-device = <0x20c44>;
+			apple,cfg0-host = <0x27373b53>;
+			apple,cfg1-host = <0x20c44>;
+			phandle = <0x16>;
+		};
+
+		usb-iommu@239024000 {
+			compatible = "apple,t8103-dart";
+			reg = <0x02 0x39024000 0x00 0x4000>;
+			interrupts = <0x00 0x1f5 0x04>;
+			#iommu-cells = <0x01>;
+			power-domains = <0x11>;
+			status = "okay";
+			phandle = <0x13>;
+		};
+
+		usb-iommu@239028000 {
+			compatible = "apple,t8103-dart";
+			reg = <0x02 0x39028000 0x00 0x4000>;
+			interrupts = <0x00 0x1f5 0x04>;
+			#iommu-cells = <0x01>;
+			power-domains = <0x12>;
+			status = "okay";
+			phandle = <0x14>;
+		};
+
+		usb-drd@239010000 {
+			compatible = "apple,t8030-dwc3", "apple,t8103-dwc3";
+			reg = <0x02 0x39010000 0x00 0xcd00 0x02 0x3901cd00 0x00 0x3200>;
+			reg-names = "dwc3-core", "dwc3-apple";
+			interrupts = <0x00 0x1f1 0x04>;
+			iommus = <0x13 0x03 0x14 0x03>;
+			power-domains = <0x15>;
+			resets = <0x15>;
+			phys = <0x16 0x03>;
+			phy-names = "usb2-phy";
+			status = "disabled";
+			dr_mode = "peripheral";
+			maximum-speed = "high-speed";
+		};
+
+		dwc2-otg@239100000 {
+			compatible = "apple,t8030-dwc2", "apple,dwc2";
+			reg = <0x02 0x39100000 0x00 0x10000>;
+			interrupts = <0x00 0x1ef 0x04>;
+			clocks = <0x0b>;
+			clock-names = "otg";
+			iommus = <0x14 0x00>;
+			power-domains = <0x12>;
+			dr_mode = "peripheral";
+			maximum-speed = "high-speed";
+			status = "okay";
+		};
+
+		mbox@277408000 {
+			compatible = "apple,t8030-asc-mailbox", "apple,t8015-asc-mailbox";
+			reg = <0x02 0x77408000 0x00 0x4000>;
+			interrupts = <0x00 0x169 0x04 0x00 0x1a0 0x04 0x00 0x1a2 0x04 0x00 0x1a3 0x04>;
+			interrupt-names = "send-empty", "send-not-empty", "recv-empty", "recv-not-empty";
+			#mbox-cells = <0x00>;
+			power-domains = <0x07>;
+			status = "okay";
+			phandle = <0x17>;
+		};
+
+		iommu@27ac50000 {
+			compatible = "apple,t8030-sart";
+			reg = <0x02 0x7ac50000 0x00 0x4000>;
+			power-domains = <0x07>;
+			phandle = <0x18>;
+		};
+
+		nvme@27acc0000 {
+			status = "disabled";
+			compatible = "apple,t8030-nvme-ans2";
+			reg = <0x02 0x7acc0000 0x00 0x60000 0x02 0x77400000 0x00 0x4000>;
+			reg-names = "nvme", "ans";
+			interrupts = <0x00 0x1a6 0x04>;
+			mboxes = <0x17>;
+			apple,sart = <0x18>;
+			power-domains = <0x07 0x19>;
+			power-domain-names = "ans", "apcie0";
+			resets = <0x07>;
+		};
+
+		iommu@603008000 {
+			compatible = "apple,t8103-dart";
+			reg = <0x06 0x3008000 0x00 0x4000>;
+			interrupts = <0x00 0x21b 0x04>;
+			#iommu-cells = <0x01>;
+			power-domains = <0x1a>;
+			status = "disabled";
+			phandle = <0x1c>;
+		};
+
+		pcie@610000000 {
+			compatible = "apple,t8030-pcie", "apple,pcie";
+			device_type = "pci";
+			reg = <0x06 0x10000000 0x00 0x1000000 0x06 0x00 0x00 0x4000 0x06 0x1000000 0x00 0x8000 0x06 0x2000000 0x00 0x8000 0x06 0x3000000 0x00 0x8000 0x06 0x4000000 0x00 0x8000 0x06 0x90000 0x00 0x4000>;
+			reg-names = "config", "rc", "port0", "port1", "port2", "port3", "phy2";
+			interrupts = <0x00 0x214 0x04 0x00 0x217 0x04 0x00 0x21a 0x04 0x00 0x21d 0x04>;
+			msi-controller;
+			msi-parent = <0x1b>;
+			msi-ranges = <0x05 0x00 0x220 0x01 0x20>;
+			iommu-map = <0x100 0x1c 0x00 0x02>;
+			iommu-map-mask = <0xffff>;
+			bus-range = <0x00 0x08>;
+			#address-cells = <0x03>;
+			#size-cells = <0x02>;
+			ranges = <0x43000000 0x06 0x20000000 0x06 0x20000000 0x00 0x20000000 0x2000000 0x00 0x40000000 0x06 0x40000000 0x00 0x40000000>;
+			power-domains = <0x1a>;
+			pinctrl-0 = <0x1d>;
+			pinctrl-names = "default";
+			status = "disabled";
+			phandle = <0x1b>;
+
+			pci@2,0 {
+				device_type = "pci";
+				reg = <0x1000 0x00 0x00 0x00 0x00>;
+				reset-gpios = <0x09 0x23 0x01>;
+				max-link-speed = <0x02>;
+				#address-cells = <0x03>;
+				#size-cells = <0x02>;
+				ranges;
+				interrupt-controller;
+				#interrupt-cells = <0x01>;
+				interrupt-map-mask = <0x00 0x00 0x00 0x07>;
+				interrupt-map = <0x00 0x00 0x00 0x01 0x1e 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x02 0x1e 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x03 0x1e 0x00 0x00 0x00 0x02 0x00 0x00 0x00 0x04 0x1e 0x00 0x00 0x00 0x03>;
+				phandle = <0x1e>;
+			};
+		};
+	};
+
+	chosen {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+		stdout-path = "serial0:115200n8";
+
+		framebuffer@0 {
+			compatible = "apple,simple-framebuffer", "simple-framebuffer";
+			reg = <0x00 0x00 0x00 0x00>;
+			status = "disabled";
+		};
+	};
+};
